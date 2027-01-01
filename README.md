@@ -1,21 +1,17 @@
 # Calculadora de estabilidad del buque
 
-Estima desplazamiento, centro de gravedad y margen de estabilidad.
+Estima la estabilidad transversal inicial: altura metacéntrica, escora y efecto de cargar peso en alto.
 
-Categoría: Barcos y radares. Proyecto de Carlos Destrades (nonenine6534), parte de su serie de 70 repositorios de práctica.
+## Problema que resuelve
+Antes de cargar, conviene saber si el buque sigue estable. Con `GM = KM - KG` se clasifica el margen (inestable si GM ≤ 0, justo, adecuado o muy duro), se estima la escora por un momento escorante con `tan(θ) = momento / (desplazamiento × GM)` y se recalcula el KG resultante al añadir un peso a cierta altura.
 
-## Cómo correrlo
-
+## Cómo ejecutar
 ```bash
-g++ -std=c++17 -o app main.cpp && ./app
+g++ -std=c++17 -o estabilidad main.cpp && ./estabilidad
+./estabilidad --test
 ```
 
-## Qué incluye
+## Ejemplo
+KM 6,2 m y KG 5,4 m dan GM 0,8 m (adecuado); cargar 100 t a 10 m sobre un buque de 900 t con KG 5 m sube el KG a 5,5 m y reduce el GM.
 
-- Código fuente pequeño, comentado y ejecutable sin dependencias externas.
-- Datos de ejemplo para probarlo al instante.
-- `main.cpp` en C++17.
-
-## Nota
-
-Proyecto educativo y de simulación/gestión. No contiene instrucciones de armas ni datos reales sensibles.
+Proyecto educativo de Carlos Destrades (nonenine6534). Estimación inicial simplificada, no sustituye el cálculo oficial de estabilidad.
